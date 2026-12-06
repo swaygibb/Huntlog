@@ -1,5 +1,5 @@
 // Keeps the app working in the field with no signal. Weather fills in later.
-const C = 'huntlog-v1';
+const C = 'huntlog-v4';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icon.png'];
 
 self.addEventListener('install', e => {

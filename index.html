@@ -6,7 +6,7 @@
 <title>Hunt Log</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Hunt Log">
 <meta name="theme-color" content="#33402a">
 <link rel="manifest" href="manifest.json">
@@ -87,6 +87,7 @@ button{cursor:pointer}
 
 <style>
 main{padding-top:20px}
+body.notop main{padding-top:calc(20px + env(safe-area-inset-top))}
 .view h2{font-size:30px;margin:6px 0 14px}
 .sub{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 0 8px}
 .sub h3{font-size:22px}
@@ -115,7 +116,7 @@ main{padding-top:20px}
 .danger{color:#c62828}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .spot{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
-.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5;box-shadow:0 120px 0 var(--card)}
 .tabs button{border:0;background:none;padding:10px 4px 12px;min-height:60px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
 .tabs button[aria-current=page]{color:var(--flag)}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -155,9 +156,10 @@ main{padding-top:20px}
 
 <style>
 .scrim{position:fixed;inset:0;background:rgba(10,14,6,.6);z-index:10;display:flex;align-items:flex-end;justify-content:center}
-.panel{background:var(--bg);width:min(720px,100%);max-height:94vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px max(16px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
-@media(min-width:700px){.scrim{align-items:center}.panel{border-radius:18px;max-height:90vh}}
-.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.scrim{padding-top:calc(env(safe-area-inset-top) + 8px)}
+.panel{background:var(--bg);width:min(720px,100%);max-height:100%;overflow:auto;border-radius:18px 18px 0 0;padding:16px max(16px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+@media(min-width:700px){.scrim{align-items:center;padding-bottom:20px}.panel{border-radius:18px}}
+.phead{position:sticky;top:-16px;z-index:2;background:var(--bg);margin:-16px -16px 10px;padding:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 .phead h2{font-size:30px}
 .auto{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .auto .chip{background:var(--card);border:1px solid var(--line);white-space:normal}
@@ -175,7 +177,7 @@ main{padding-top:20px}
 .step button{border:0;background:none;width:44px;min-height:44px;font-size:22px;font-weight:700;color:var(--flag)}
 .step input{border:0;background:none;text-align:center;width:100%;min-height:44px;font-weight:700}
 #pv{max-width:100%;max-height:220px;border-radius:12px;margin-top:8px;display:block}
-.frow{display:flex;gap:10px;margin-top:18px;align-items:center}
+.frow{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));z-index:2;background:var(--bg);margin:18px -16px calc(-20px - env(safe-area-inset-bottom));padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
 .frow .big{flex:1}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#22281b;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:20;font-weight:600}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -332,7 +334,7 @@ const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const n=v=>+v||0;
 
 function setGame(g){game=g;lsSet('game',g);$$('#gameSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));$('#logBtn').textContent=g==='deer'?'Log deer':'Log pheasants'}
-function show(v){view=v;$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$('.top').hidden=v!=='now';
+function show(v){view=v;$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$('.top').hidden=v!=='now';document.body.classList.toggle('notop',v!=='now');
   $$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));rerender();scrollTo(0,0)}
 function rerender(){if(view==='now')renderRecent();if(view==='hist')renderHist();if(view==='stats')renderStats();if(view==='spots')renderSpots()}
 
