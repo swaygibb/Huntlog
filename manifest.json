@@ -1,0 +1,10 @@
+{
+  "name": "Hunt Log",
+  "short_name": "Hunt Log",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#33402a",
+  "theme_color": "#33402a",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
